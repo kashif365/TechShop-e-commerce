@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop - Modern Electronics Store</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Updated to premium Google Fonts - Poppins for headings and Source Sans Pro for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Source+Sans+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#" onclick="showPage('home')">
+                <i class="bi bi-lightning-charge-fill text-primary me-2"></i>TechShop
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="#" onclick="showPage('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="#" onclick="showPage('shop')">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="#" onclick="showPage('about')">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="#" onclick="showPage('contact')">Contact</a>
+                    </li>
+                </ul>
+                
+                <!-- Search Bar -->
+                <div class="search-container me-3 d-none d-lg-block">
+                    <div class="position-relative">
+                        <input type="text" class="form-control search-input" id="nav-search" placeholder="Search products...">
+                        <button class="search-btn" onclick="performSearch()">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Cart -->
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#" onclick="showPage('cart')">
+                            <i class="bi bi-bag fs-5"></i>
+                            <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center min-vh-75">
+                    <div class="col-12 text-center">
+                        <h1 class="hero-title display-1 fw-bold mb-4">
+                            Latest Tech at Your Fingertips
+                        </h1>
+                        <p class="hero-subtitle fs-4 text-white mb-5 mx-auto" style="max-width: 600px;">
+                            Discover cutting-edge electronics with up to 50% off on premium brands. Fast shipping, secure payments, and 2-year warranty on all products.
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                            <button class="btn btn-primary btn-lg px-5 py-3 fs-5" onclick="showPage('shop')">
+                                Shop Now
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg px-5 py-3 fs-5">
+                                Watch Demo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5 display-5 fw-bold">Shop by Category</h2>
+                <div class="row g-4">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="category-card" onclick="filterByCategory('audio')">
+                            <i class="bi bi-headphones category-icon"></i>
+                            <h5 class="fw-semibold">Audio</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="category-card" onclick="filterByCategory('wearables')">
+                            <i class="bi bi-smartwatch category-icon"></i>
+                            <h5 class="fw-semibold">Wearables</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="category-card" onclick="filterByCategory('electronics')">
+                            <i class="bi bi-laptop category-icon"></i>
+                            <h5 class="fw-semibold">Electronics</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="category-card" onclick="filterByCategory('accessories')">
+                            <i class="bi bi-usb-symbol category-icon"></i>
+                            <h5 class="fw-semibold">Accessories</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="category-card" onclick="filterByCategory('gaming')">
+                            <i class="bi bi-controller category-icon"></i>
+                            <h5 class="fw-semibold">Gaming</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="category-card" onclick="filterByCategory('mobile')">
+                            <i class="bi bi-phone category-icon"></i>
+                            <h5 class="fw-semibold">Mobile</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5 display-5 fw-bold">Trending Products</h2>
+                <div class="row g-4" id="featured-products">
+                    <!-- Products will be loaded here -->
+                </div>
+                <div class="text-center mt-5">
+                    <button class="btn btn-primary btn-lg px-5" onclick="showPage('shop')">
+                        View All Products
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number display-4 fw-bold text-primary">50K+</div>
+                            <div class="stat-label text-muted fw-medium">Happy Customers</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number display-4 fw-bold text-primary">1000+</div>
+                            <div class="stat-label text-muted fw-medium">Products</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number display-4 fw-bold text-primary">24/7</div>
+                            <div class="stat-label text-muted fw-medium">Support</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number display-4 fw-bold text-primary">2 Years</div>
+                            <div class="stat-label text-muted fw-medium">Warranty</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shop Page -->
+    <div id="shop-page" class="page">
+        <div class="container py-5">
+            <!-- Filters -->
+            <div class="row mb-4">
+                <div class="col-lg-8">
+                    <h2 class="mb-0">All Products</h2>
+                    <p class="text-muted">Discover our complete collection</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <select class="form-select" id="category-filter">
+                                <option value="all">All Categories</option>
+                                <option value="audio">Audio</option>
+                                <option value="wearables">Wearables</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="gaming">Gaming</option>
+                                <option value="mobile">Mobile</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <select class="form-select" id="sort-filter">
+                                <option value="default">Sort by</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name">Name: A to Z</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="row g-4" id="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Page -->
+    <div id="product-detail-page" class="page">
+        <div class="container py-5">
+            <div class="row g-5" id="product-detail-content">
+                <!-- Product detail will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart-page" class="page">
+        <div class="container py-5">
+            <h2 class="mb-4">Your Shopping Cart</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div id="cart-items">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Order Summary</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span id="cart-subtotal">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping:</span>
+                                <span id="cart-shipping" class="text-success">Free</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax:</span>
+                                <span id="cart-tax">$0.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                                <span>Total:</span>
+                                <span id="cart-total">$0.00</span>
+                            </div>
+                            <button class="btn btn-primary w-100 btn-lg" onclick="showPage('checkout')">
+                                Proceed to Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page">
+        <div class="container py-5">
+            <h2 class="text-center mb-5 display-5 fw-bold">About TechShop</h2>
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <h3 class="h2 mb-4">Revolutionizing Tech Shopping Since 2010</h3>
+                    <p class="lead mb-4">We started with a simple mission: make cutting-edge technology accessible to everyone. Today, we're proud to serve over 50,000 customers worldwide.</p>
+                    <p class="text-muted mb-4">Our team of tech enthusiasts carefully curates each product, ensuring we offer only the highest quality gadgets and electronics at competitive prices.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <div class="text-center p-4 bg-light rounded">
+                                <h3 class="h2 text-primary">50K+</h3>
+                                <p class="mb-0 text-muted">Happy Customers</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-4 bg-light rounded">
+                                <h3 class="h2 text-primary">1000+</h3>
+                                <p class="mb-0 text-muted">Products</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-4 bg-light rounded">
+                                <h3 class="h2 text-primary">15+</h3>
+                                <p class="mb-0 text-muted">Countries</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-4 bg-light rounded">
+                                <h3 class="h2 text-primary">99%</h3>
+                                <p class="mb-0 text-muted">Satisfaction Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page">
+        <div class="container py-5">
+            <h2 class="text-center mb-5 display-5 fw-bold">Get in Touch</h2>
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body p-5">
+                            <h4 class="mb-4">Send us a Message</h4>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Subject</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Message</label>
+                                        <textarea class="form-control" rows="6" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="bi bi-send me-2"></i>Send Message
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body p-5">
+                            <h4 class="mb-4">Contact Information</h4>
+                            <div class="contact-info">
+                                <div class="d-flex mb-4">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-geo-alt"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1">Address</h6>
+                                        <p class="text-muted mb-0">123 Tech Street<br>Digital City, DC 10101</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-4">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-telephone"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1">Phone</h6>
+                                        <p class="text-muted mb-0">+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-4">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-envelope"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1">Email</h6>
+                                        <p class="text-muted mb-0">support@techshop.com</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <div class="contact-icon">
+                                        <i class="bi bi-clock"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1">Business Hours</h6>
+                                        <p class="text-muted mb-0">Mon - Fri: 9AM - 6PM<br>Sat - Sun: 10AM - 4PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-lightning-charge-fill text-primary me-2"></i>TechShop
+                    </h5>
+                    <p class="text-light mb-4">Your trusted partner for all electronics needs. We offer quality products at competitive prices with exceptional customer service.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-primary fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-primary fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-primary fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-primary fs-4"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-semibold mb-3">Shop</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none" onclick="filterByCategory('electronics')">Electronics</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" onclick="filterByCategory('audio')">Audio</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" onclick="filterByCategory('wearables')">Wearables</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" onclick="filterByCategory('accessories')">Accessories</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" onclick="filterByCategory('gaming')">Gaming</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-semibold mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Help Center</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Shipping Info</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Returns</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Track Order</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Warranty</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-semibold mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Careers</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Press</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Partners</a></li>
+                        <li><a href="#" class="text-light text-decoration-none" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-semibold mb-3">Newsletter</h6>
+                    <p class="text-light small mb-0">Get the latest updates and offers</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary">
+                            <i class="bi bi-send"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light small mb-0">&copy; 2024 TechShop. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end gap-4">
+                        <a href="#" class="text-light text-decoration-none small">Privacy Policy</a>
+                        <a href="#" class="text-light text-decoration-none small">Terms of Service</a>
+                        <a href="#" class="text-light text-decoration-none small">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
